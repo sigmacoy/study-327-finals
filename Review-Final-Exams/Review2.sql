@@ -26,12 +26,14 @@ INSERT INTO employees (id, name, department, salary, hire_date) VALUES
 
 -- 2. [Subquery & CTE]
 -- Show the name, department, and salary of employees who work in a department with more than 2 employees.
--- Write both a Subquery version and a CTE version.
+
+-- Subq
+
+-- CTE
 
 
 -- 3. [CTE]
 -- Show each employee's name, department, salary, and the difference between their salary and the company-wide average salary.
--- Use a CTE.
 
 
 -- 4. [Window Function]

@@ -22,16 +22,25 @@ INSERT INTO employees (id, name, department, salary, hire_date) VALUES
 -- 1. [Subquery & CTE]
 -- Show the name, department, and salary of the employee(s) who earn the highest salary in the company.
 
+-- Subq
+
+-- CTE
+
 
 -- 2. [Subquery & CTE]
 -- Show the name, department, and salary of employees who earn less than the company-wide average salary.
--- Write both a Subquery version and a CTE version.
+
+-- Subq
+
+-- CTE
 
 
 -- 3. [Correlated Subquery & CTE]
 -- Show the name, department, and salary of the highest-paid employee(s) in each department.
--- Write both a Correlated Subquery version and a CTE version.
 
+-- Subq
+
+-- CTE
 
 -- 4. [Window Function]
 -- Rank all employees by salary from highest to lowest across the company.
@@ -46,3 +55,8 @@ INSERT INTO employees (id, name, department, salary, hire_date) VALUES
 -- 6. [CTE + Window Function]
 -- Find the top 2 highest-paid employees in each department (show name, department, salary).
 -- Use a window function (ROW_NUMBER() or DENSE_RANK()) inside a CTE.
+
+
+-- CTE
+
+-- Window Function
