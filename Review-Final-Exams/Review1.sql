@@ -1,0 +1,48 @@
+CREATE TABLE employees (
+    id INT PRIMARY KEY,
+    name VARCHAR(50),
+    department VARCHAR(50),
+    salary INT,
+    hire_date DATE
+);
+
+INSERT INTO employees (id, name, department, salary, hire_date) VALUES
+(1, 'Alice', 'Engineering', 95000, '2019-03-15'),
+(2, 'Bob', 'Engineering', 85000, '2020-07-01'),
+(3, 'Carol', 'Engineering', 85000, '2021-01-10'),
+(4, 'David', 'Marketing', 60000, '2018-11-20'),
+(5, 'Eva', 'Marketing', 65000, '2020-02-14'),
+(6, 'Frank', 'Marketing', 55000, '2022-05-30'),
+(7, 'Grace', 'Sales', 70000, '2017-09-05'),
+(8, 'Henry', 'Sales', 50000, '2021-08-23'),
+(9, 'Irene', 'Sales', 72000, '2019-12-01'),
+(10, 'Jack', 'HR', 58000, '2020-10-12');
+
+
+-- 1. [Subquery & CTE]
+-- Show the name, department, and salary of the employee(s) who earn the highest salary in the company.
+
+
+-- 2. [Subquery & CTE]
+-- Show the name, department, and salary of employees who earn less than the company-wide average salary.
+-- Write both a Subquery version and a CTE version.
+
+
+-- 3. [Correlated Subquery & CTE]
+-- Show the name, department, and salary of the highest-paid employee(s) in each department.
+-- Write both a Correlated Subquery version and a CTE version.
+
+
+-- 4. [Window Function]
+-- Rank all employees by salary from highest to lowest across the company.
+-- Show name, department, salary, along with both RANK() and DENSE_RANK().
+
+
+-- 5. [Window Function]
+-- Show each employee's name, department, salary, and their own department's average salary on every row.
+-- Use AVG() OVER (PARTITION BY ...).
+
+
+-- 6. [CTE + Window Function]
+-- Find the top 2 highest-paid employees in each department (show name, department, salary).
+-- Use a window function (ROW_NUMBER() or DENSE_RANK()) inside a CTE.
