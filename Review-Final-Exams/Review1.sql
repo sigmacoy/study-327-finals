@@ -89,6 +89,19 @@ WHERE e1.department = e2.department AND e1.salary = e2.sal;
 
 
 -- CTE
-
+WITH RankedEmployees AS (
+  SELECT 
+    e1.name, e1.department, e1.salary,
+    (
+      -- Correlated subquery: COUNT how many people in e2 
+      -- have the same department but a HIGHER salary than e1
+      SELECT COUNT(*) FROM employees e2
+      WHERE e2.department = e1.department
+        AND e2.salary > e1.salary
+    ) AS higher_paid_count
+  FROM employees e1
+)
+SELECT name, department, salary FROM RankedEmployees
+WHERE higher_paid_count < 2;
 
 -- Window Function
