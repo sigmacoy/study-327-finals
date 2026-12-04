@@ -22,18 +22,38 @@ INSERT INTO employees (id, name, department, salary, hire_date) VALUES
 
 -- 1. [Subquery]
 -- Show the name, department, and hire_date of employees hired before the earliest hire_date in the 'Engineering' department.
-
+SELECT name, department, hire_date FROM employees 
+WHERE hire_date < (
+  SELECT MIN(hire_date) FROM employees 
+  WHERE department = 'Engineering'
+);
 
 -- 2. [Subquery & CTE]
 -- Show the name, department, and salary of employees who work in a department with more than 2 employees.
 
 -- Subq
+SELECT name, department, salary FROM employees 
+WHERE department IN (
+  SELECT department FROM employees
+  GROUP BY department
+  HAVING COUNT(*) > 2 
+);
 
 -- CTE
-
+WITH DeptMoreThanTwoEmp AS (
+  SELECT department FROM employees
+  GROUP BY department
+  HAVING COUNT(*) > 2
+)
+SELECT name, e1.department, salary FROM employees e1, DeptMoreThanTwoEmp e2
+WHERE e2.department = e1.department;
 
 -- 3. [CTE]
 -- Show each employee's name, department, salary, and the difference between their salary and the company-wide average salary.
+WITH CompAvg AS (
+  SELECT AVG(salary) as sal FROM employees
+)
+SELECT name, department, salary, ABS(e1.salary - e2.sal) as difference_salary FROM employees e1, CompAvg e2
 
 
 -- 4. [Window Function]

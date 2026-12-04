@@ -23,33 +23,64 @@ INSERT INTO employees (id, name, department, salary, hire_date) VALUES
 -- Show the name, department, and salary of the employee(s) who earn the highest salary in the company.
 
 -- Subq
+SELECT name, department, salary FROM employees
+WHERE salary = (
+  SELECT MAX(salary) from employees
+);
 
 -- CTE
+WITH MaxSalary AS (
+  SELECT MAX(salary) as sal from employees
+)
+SELECT name, department, salary FROM employees e1, MaxSalary e2
+WHERE e1.salary = e2.sal;
 
 
 -- 2. [Subquery & CTE]
 -- Show the name, department, and salary of employees who earn less than the company-wide average salary.
 
 -- Subq
+Select name, department, salary FROM employees e1
+WHERE e1.salary < (
+  SELECT avg(salary) FROM employees e2
+);
 
 -- CTE
-
+WITH CompAvg as (
+  SELECT AVG(salary) as sal FROM employees
+)
+SELECT name, department, salary FROm employees e1, CompAvg e2
+WHERE e1.salary < e2.sal;
 
 -- 3. [Correlated Subquery & CTE]
 -- Show the name, department, and salary of the highest-paid employee(s) in each department.
 
 -- Subq
+SELECT e1.name, e1.department, e1.salary FROM employees e1
+WHERE e1.salary = (
+  SELECT max(salary) FROM employees e2
+  WHERE e1.department = e2.department
+);
+
 
 -- CTE
+WITH MaxPerDepartment AS (
+  SELECT max(salary) as sal, department FROM employees
+  GROUP BY department
+)
+SELECT e1.name, e1.department, e1.salary FROM employees e1, MaxPerDepartment e2
+WHERE e1.department = e2.department AND e1.salary = e2.sal;
 
 -- 4. [Window Function]
 -- Rank all employees by salary from highest to lowest across the company.
 -- Show name, department, salary, along with both RANK() and DENSE_RANK().
 
 
+
 -- 5. [Window Function]
 -- Show each employee's name, department, salary, and their own department's average salary on every row.
 -- Use AVG() OVER (PARTITION BY ...).
+
 
 
 -- 6. [CTE + Window Function]
@@ -58,5 +89,6 @@ INSERT INTO employees (id, name, department, salary, hire_date) VALUES
 
 
 -- CTE
+
 
 -- Window Function
