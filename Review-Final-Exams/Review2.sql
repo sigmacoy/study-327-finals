@@ -39,6 +39,16 @@ WHERE department IN (
   HAVING COUNT(*) > 2 
 );
 
+-- EXTRA: (using with "IN" problem)
+-- Show the name, department, and salary of employees who work in a department 
+-- where at least one employee earns more than $90,000.
+SELECT name, department, salary FROM employees
+WHERE department IN (
+    -- Subquery: Find the departments that have at least one salary > 90000
+    SELECT department FROM employees
+    WHERE salary > 90000
+);
+
 -- CTE
 WITH DeptMoreThanTwoEmp AS (
   SELECT department FROM employees
