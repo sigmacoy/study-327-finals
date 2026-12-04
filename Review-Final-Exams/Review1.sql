@@ -74,7 +74,10 @@ WHERE e1.department = e2.department AND e1.salary = e2.sal;
 -- 4. [Window Function]
 -- Rank all employees by salary from highest to lowest across the company.
 -- Show name, department, salary, along with both RANK() and DENSE_RANK().
-
+SELECT name, department, salary, 
+  RANK() OVER (ORDER BY salary DESC) AS rank_num,
+  DENSE_RANK() OVER (ORDER BY salary DESC) AS dense_rank_num
+FROM employees;
 
 
 -- 5. [Window Function]
@@ -90,8 +93,7 @@ WHERE e1.department = e2.department AND e1.salary = e2.sal;
 
 -- CTE
 WITH RankedEmployees AS (
-  SELECT 
-    e1.name, e1.department, e1.salary,
+  SELECT e1.name, e1.department, e1.salary,
     (
       -- Correlated subquery: COUNT how many people in e2 
       -- have the same department but a HIGHER salary than e1
@@ -104,4 +106,14 @@ WITH RankedEmployees AS (
 SELECT name, department, salary FROM RankedEmployees
 WHERE higher_paid_count < 2;
 
--- Window Function
+
+-- Window Function inside CTE (CTE is required for this function)
+WITH RankedEmployees AS (
+    SELECT 
+        name, department, salary,
+        ROW_NUMBER() OVER (PARTITION BY department ORDER BY salary DESC) AS row_number_rank
+    FROM employees
+)
+SELECT name, department, salary
+FROM RankedEmployees
+WHERE row_number_rank <= 2;

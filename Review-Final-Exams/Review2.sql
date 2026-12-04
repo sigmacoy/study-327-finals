@@ -69,13 +69,20 @@ SELECT name, department, salary, ABS(e1.salary - e2.sal) as difference_salary FR
 -- 4. [Window Function]
 -- Assign a unique row number to each employee within their department ordered by hire_date (earliest first).
 -- Show name, department, hire_date, and the row number using ROW_NUMBER().
-
+SELECT name, department, hire_date,
+  ROW_NUMBER() OVER (PARTITION BY department ORDER BY hire_date ASC) AS row_num
+FROM employees;
 
 -- 5. [Window Function]
 -- Show each employee's name, department, salary, and a running total of salaries ordered by id.
 -- Use SUM() OVER (ORDER BY ...).
-
+SELECT name, department, salary,
+  SUM(salary) OVER (ORDER BY id) AS running_total
+FROM employees;
 
 -- 6. [Window Function]
 -- Show each employee's name, department, salary, and the difference between their department's highest salary and their own salary.
 -- Use MAX() OVER (PARTITION BY ...).
+SELECT name, department, salary,
+  MAX(salary) OVER (PARTITION BY department) - salary AS diff_from_dept_max
+FROM employees;
